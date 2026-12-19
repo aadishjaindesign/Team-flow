@@ -1,0 +1,14 @@
+# Apache / LiteSpeed (e.g. Hostinger) settings for the static `out` folder.
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+<IfModule mod_headers.c>
+  # Always fetch the latest app settings and service worker.
+  <FilesMatch "^(config\.json|sw\.js)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  # Build files have content hashes in their names, so they can be cached for a year.
+  <If "%{REQUEST_URI} =~ m#^/_next/static/#">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </If>
+</IfModule>

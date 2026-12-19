@@ -2,15 +2,16 @@ import { MAX_FILE_MB, MAX_FILE_BYTES } from "@shared/config/limits";
 import axios from "axios";
 import { toast } from "sonner";
 import type { Attachment } from "@shared/types";
-import { apiUrl, sendCredentials } from "@/lib/portal";
+import { apiUrl, loadApiConfig, sendCredentials } from "@/lib/portal";
 
 export const api = axios.create({
   timeout: 10000,
   headers: { "X-TeamFlow": "1" },
-  withCredentials: sendCredentials,
 });
-api.interceptors.request.use((config) => {
+api.interceptors.request.use(async (config) => {
+  await loadApiConfig();
   config.baseURL = apiUrl();
+  config.withCredentials = sendCredentials();
   return config;
 });
 export function errorText(error: unknown) {

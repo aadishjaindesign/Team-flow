@@ -8,7 +8,7 @@ const staticExport = process.env.TEAMFLOW_STATIC_EXPORT === "1" || process.env.n
 
 if (staticExport && !process.env.NEXT_PUBLIC_API_ORIGIN?.trim())
   console.warn(
-    "Static build without NEXT_PUBLIC_API_ORIGIN: the app will call /api on its own site, so the host must forward /api to the TeamFlow API.",
+    "Static build without NEXT_PUBLIC_API_ORIGIN: set apiOrigin in out/config.json to the TeamFlow API address, or the app calls /api on its own site.",
   );
 
 const nextConfig: NextConfig = {

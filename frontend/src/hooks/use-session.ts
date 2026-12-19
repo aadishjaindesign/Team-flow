@@ -36,7 +36,7 @@ export function useSession() {
       window.clearTimeout(retryTimer);
       retryTimer = undefined;
       stream?.close();
-      stream = new EventSource(apiUrl() + "/events", { withCredentials: sendCredentials });
+      stream = new EventSource(apiUrl() + "/events", { withCredentials: sendCredentials() });
       lastSeen = Date.now();
       stream.onopen = seen;
       stream.addEventListener("ping", seen);

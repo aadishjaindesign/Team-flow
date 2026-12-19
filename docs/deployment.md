@@ -79,14 +79,15 @@ Agar frontend ko static hosting par upload karna hai, to `out` folder banayein. 
    - `API_HOST=0.0.0.0` (ya HTTPS proxy ke peeche `127.0.0.1`)
    - `TEAMFLOW_SETUP_KEY` set karein. Pehla Super Admin setup isi key se hoga.
    - Frontend aur API alag domain par hon (jaise `app.com` aur `api-host.com`), tabhi `COOKIE_SAME_SITE=none` rakhein. Ek hi domain ke subdomain (`app.example.com` + `api.example.com`) ke liye ise khaali chhodein. Safari alag-domain cookies block karta hai, isliye subdomain wala tareeka behtar hai.
-2. Source project mein `frontend/.env.production.local` banayein aur API ka address daalein:
-   ```sh
-   NEXT_PUBLIC_API_ORIGIN=https://api.example.com
+2. `npm run build:static` chalayein. `frontend/out` folder banega.
+3. `out/config.json` mein API ka address likhein:
+   ```json
+   { "apiOrigin": "https://api.example.com" }
    ```
    Ise khaali chhodne par app apni hi site ke `/api` ko call karegi. Tab hosting ko `/api/*` API server tak forward karna hoga (buffering band, `/api/events` ke liye lamba timeout).
-3. `npm run build:static` chalayein. `frontend/out` folder banega. Uske andar ki saari files hosting ke public folder (jaise `public_html`) mein upload karein.
-4. Har page folder ki tarah bana hai (`admin/dashboard/index.html`), isliye kisi rewrite rule ki zaroorat nahi. Galat link par `404.html` dikhta hai.
+4. `out` ki saari files hosting ke public folder (jaise `public_html`) mein upload karein, ya inhe ek Git repo mein push karke Hostinger ke **Git** deploy se `public_html` mein lagayein. `.htaccess` saath jaata hai: 404 page aur `config.json` / `sw.js` ki caching wahi set karta hai.
+5. Har page folder ki tarah bana hai (`admin/dashboard/index.html`), isliye kisi rewrite rule ki zaroorat nahi. Galat link par `404.html` dikhta hai.
 
-API ka address build ke andar likha jaata hai. Address badalne par `npm run build:static` dobara chalayein aur `out` phir se upload karein. Purane bookmark redirects (jaise `/dashboard`) static build mein nahi hain; `/admin` aur `/` login page par le jaate hain.
+Backend ka address badle to sirf `config.json` edit karein (GitHub par bhi), dobara build ki zaroorat nahi. Build ke waqt `NEXT_PUBLIC_API_ORIGIN` bhi diya ja sakta hai; `config.json` ka address us par bhaari padta hai. Purane bookmark redirects (jaise `/dashboard`) static build mein nahi hain; `/admin` aur `/` login page par le jaate hain.
 
 `npm run build:static` aur `npm run build` dono `frontend/.next` folder use karte hain. Static build ke baad isi folder se `npm start` chalana ho, to pehle `npm run build` dobara chalayein (`npm run package:deploy` ye khud karta hai).

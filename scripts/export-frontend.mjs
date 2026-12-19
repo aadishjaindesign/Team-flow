@@ -132,7 +132,8 @@ The app forwards \`/api\` to it, so sign-in cookies stay on this site and no COR
 | Build command    | \`npm run build:static\` |
 | Output directory | \`out\`                  |
 
-Environment variable at build time: \`NEXT_PUBLIC_API_ORIGIN\` = the backend's address.
+Then set the backend's address in \`out/config.json\` (\`apiOrigin\`), or give
+\`NEXT_PUBLIC_API_ORIGIN\` at build time.
 On the backend set \`APP_ORIGIN\` to this site's address; if the two are on different
 domains (not just subdomains), also set \`COOKIE_SAME_SITE=none\` there.
 `,
