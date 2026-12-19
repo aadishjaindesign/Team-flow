@@ -1,0 +1,46 @@
+{
+  "name": "teamflow",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "frontend",
+    "backend"
+  ],
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n api,web \"npm run dev -w backend\" \"npm run dev -w frontend\"",
+    "start": "concurrently -k -n api,web \"npm run start -w backend\" \"npm run start -w frontend\"",
+    "start:mongo:local": "node scripts/start-local-mongo.mjs",
+    "dev:frontend": "npm run dev -w frontend",
+    "check:frontend": "npm run check -w frontend",
+    "dev:backend": "npm run dev -w backend",
+    "check:backend": "npm run check -w backend",
+    "build": "npm run build --workspaces",
+    "build:static": "npm run build:static -w frontend",
+    "package:deploy": "npm run build && node scripts/package-deploy.mjs",
+    "typecheck": "npm run typecheck --workspaces",
+    "lint": "npm run lint --workspaces",
+    "test": "npm run test --workspaces",
+    "check": "npm run check --workspaces",
+    "mongo:check": "node backend/src/database/check-mongo.mjs",
+    "admin:reset-password": "node scripts/reset-admin-password.mjs",
+    "test:browser": "node scripts/smoke.mjs",
+    "test:browser:mongo": "node scripts/smoke.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "ajv": "^8.20.0",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.1",
+    "playwright": "^1.66.0",
+    "prettier": "^3.10.3",
+    "typescript": "^5",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "concurrently": "^9.2.1"
+  }
+}

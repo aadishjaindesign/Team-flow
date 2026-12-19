@@ -1,0 +1,31 @@
+{
+  "name": "@teamflow/backend",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch --include .env --include .env.local src/server.ts",
+    "build": "npm run typecheck && esbuild src/server.ts src/reset-admin-password.ts --bundle --platform=node --format=esm --packages=external --outdir=dist",
+    "start": "node dist/server.js",
+    "lint": "eslint . ../shared",
+    "test": "vitest run --config ../vitest.config.mts",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run typecheck && npm run lint && npm test"
+  },
+  "dependencies": {
+    "@hono/node-server": "^1.19.11",
+    "cookie": "^1.1.1",
+    "date-fns": "^4.4.0",
+    "hono": "^4.12.0",
+    "immer": "^11.2.14",
+    "jose": "^6.2.18",
+    "mongodb": "^7.9.1",
+    "web-push": "^4.0.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/web-push": "^3.6.4",
+    "esbuild": "^0.27.3",
+    "tsx": "^4.21.0"
+  }
+}

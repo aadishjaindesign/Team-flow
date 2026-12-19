@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TeamFlow offline</title>
+<style>
+body{margin:0;background:#f8f9fb;color:#18181b;font:16px system-ui;display:grid;place-items:center;min-height:100dvh}
+main{max-width:320px;margin:20px;padding:32px;border:1px solid #e5e7eb;border-radius:20px;background:white}
+h1{font-size:22px}p{color:#64748b;line-height:1.5}button{border:0;background:#e51e25;color:white;border-radius:10px;padding:12px 24px;font:inherit}
+</style>
+<main><strong>TeamFlow</strong><h1>You’re offline</h1><p>Reconnect to load the latest tasks and updates.</p><button onclick="location.reload()">Try again</button></main>
+<script>window.addEventListener("online",()=>location.reload())</script>
+</html>

@@ -1,0 +1,39 @@
+/*
+ * TeamFlow typography — centralised font configuration.
+ *
+ * Primary family: Google Sans.
+ *
+ * 1. If you hold a licence for the original "Google Sans" font files, place the
+ *    .woff2 files in /public/fonts/google-sans/ and uncomment the block below.
+ *    The --font-brand stack in globals.css already lists "Google Sans" first,
+ *    so no component needs to change.
+ *
+ * 2. Until then, TeamFlow uses "Google Sans Flex" — Google's openly licensed
+ *    (SIL Open Font License 1.1) variable version of Google Sans, installed from
+ *    npm (@fontsource-variable/google-sans-flex) and served locally. No font is
+ *    fetched from a third-party CDN at runtime.
+ */
+
+/*
+@font-face {
+  font-family: "Google Sans";
+  src: url("/fonts/google-sans/GoogleSans-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Google Sans";
+  src: url("/fonts/google-sans/GoogleSans-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Google Sans";
+  src: url("/fonts/google-sans/GoogleSans-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+*/
