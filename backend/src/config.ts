@@ -6,8 +6,9 @@ const origins = process.env.APP_ORIGIN ? [new URL(process.env.APP_ORIGIN).origin
 const sameSite: "none" | "lax" = process.env.COOKIE_SAME_SITE?.trim().toLowerCase() === "none" ? "none" : "lax";
 
 export const config = {
-  host: process.env.API_HOST || "127.0.0.1",
-  port: Number(process.env.API_PORT || DEFAULT_API_PORT),
+  // Hosting panels (e.g. Hostinger Node.js apps) assign PORT and proxy to it from outside localhost.
+  host: process.env.API_HOST || (process.env.PORT ? "0.0.0.0" : "127.0.0.1"),
+  port: Number(process.env.API_PORT || process.env.PORT || DEFAULT_API_PORT),
   origins,
   sameSite,
   localOnly: origins.every((url) => ["localhost", "127.0.0.1", "[::1]"].includes(new URL(url).hostname)),

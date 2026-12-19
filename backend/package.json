@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "tsx watch --include .env --include .env.local src/server.ts",
-    "build": "npm run typecheck && esbuild src/server.ts src/reset-admin-password.ts --bundle --platform=node --format=esm --packages=external --outdir=dist",
+    "build": "esbuild src/server.ts src/reset-admin-password.ts --bundle --platform=node --format=esm --packages=external --outdir=dist",
     "start": "node dist/server.js",
     "lint": "eslint . ../shared",
     "test": "vitest run --config ../vitest.config.mts",
@@ -16,6 +16,7 @@
     "@hono/node-server": "^1.19.11",
     "cookie": "^1.1.1",
     "date-fns": "^4.4.0",
+    "esbuild": "^0.27.3",
     "hono": "^4.12.0",
     "immer": "^11.2.14",
     "jose": "^6.2.18",
@@ -25,7 +26,6 @@
   },
   "devDependencies": {
     "@types/web-push": "^3.6.4",
-    "esbuild": "^0.27.3",
     "tsx": "^4.21.0"
   }
 }

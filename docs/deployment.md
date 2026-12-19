@@ -51,6 +51,19 @@ Source se seedha deploy karne par project root mein pehle `npm ci --include=dev`
 - Default URL employee login kholta hai. Ek hi browser ke alag tabs mein `/admin/dashboard` aur `/employee/dashboard` kholkar check karein. Update ke baad purane users ko apne account mein ek baar dobara sign in karna hoga. Dono sessions mein **Live** dikhega.
 - Server har 10 second mein reminders check karta hai. App band hone par device push ke liye `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY` aur `VAPID_CONTACT` set karein. Ek baar `npx web-push generate-vapid-keys` chala kar keys privately save karein. `VAPID_CONTACT` ko `mailto:admin@example.com` jaise contact ya HTTPS URL par set karein. Har account aur device par dashboard se **Enable notifications** dabakar permission allow karein. **Settings → Notifications → Web Push → Test push** se check karein. Sign out par alerts band hote hain. Dobara sign in karne par usi browser mein pichhli permission se reconnect hota hai. Email aur WhatsApp delivery connected nahi hain.
 
+## Hostinger Node.js app (sirf backend, GitHub se)
+
+hPanel mein GitHub repo connect karein aur yeh settings rakhein:
+
+| Setting         | Value                             |
+| --------------- | --------------------------------- |
+| Node.js version | 22.x ya naya                      |
+| Root directory  | repo ki root (`/`)                |
+| Build command   | `npm ci && npm run build:backend` |
+| Start command   | `npm run start:backend`           |
+
+Environment variables mein `MONGO_URL`, `JWT_SECRET`, `APP_ORIGIN`, `TEAMFLOW_SETUP_KEY` aur teeno `VAPID_*` dein. `API_HOST` aur `API_PORT` mat dein: Hostinger ka diya `PORT` apne aap use hota hai aur API `0.0.0.0` par sunta hai. Backend build ko TypeScript ki zaroorat nahi hai, isliye production install (`--omit=dev`) mein bhi chalta hai. Atlas **Network Access** mein Hostinger server ka IP allow karein. Deploy ke baad `https://<backend-domain>/api/health` par `{"ok":true,"database":"mongodb"}` aana chahiye.
+
 ## Static `out` folder (frontend alag hosting par)
 
 Agar frontend ko static hosting par upload karna hai, to `out` folder banayein. API (backend) phir bhi ek Node.js server par chalegi, kyunki login, data, reminders aur push wahi sambhalti hai.
