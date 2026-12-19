@@ -21,6 +21,7 @@
     "build:backend": "npm run build -w backend",
     "start:backend": "npm run start -w backend",
     "build:static": "npm run build:static -w frontend",
+    "export:backend": "node scripts/export-backend.mjs",
     "package:deploy": "npm run typecheck && npm run build && node scripts/package-deploy.mjs",
     "typecheck": "npm run typecheck --workspaces",
     "lint": "npm run lint --workspaces",
