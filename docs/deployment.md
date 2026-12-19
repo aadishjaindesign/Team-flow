@@ -64,6 +64,12 @@ hPanel mein GitHub repo connect karein aur yeh settings rakhein:
 
 Environment variables mein `MONGO_URL`, `JWT_SECRET`, `APP_ORIGIN`, `TEAMFLOW_SETUP_KEY` aur teeno `VAPID_*` dein. `API_HOST` aur `API_PORT` mat dein: Hostinger ka diya `PORT` apne aap use hota hai aur API `0.0.0.0` par sunta hai. Backend build ko TypeScript ki zaroorat nahi hai, isliye production install (`--omit=dev`) mein bhi chalta hai. Atlas **Network Access** mein Hostinger server ka IP allow karein. Deploy ke baad `https://<backend-domain>/api/health` par `{"ok":true,"database":"mongodb"}` aana chahiye.
 
+## Alag `backend` aur `frontend` repos
+
+Hosting panel ko sirf ek app ka repo dena ho to `npm run export:backend` aur `npm run export:frontend` chalayein. Ye `build/backend-repo` aur `build/frontend-repo` mein shared code samet self-contained copies banate hain. Inhe apne `backend` / `frontend` GitHub repos mein copy karke push karein. Code hamesha is monorepo mein badlein, phir dobara export karein.
+
+Frontend repo ke liye: Next.js app ke roop mein build `npm run build`, start `npm start` aur env `API_ORIGIN=<backend URL>`; ya static ke liye build `npm run build:static`, output `out` aur env `NEXT_PUBLIC_API_ORIGIN=<backend URL>`. Backend ka `APP_ORIGIN` frontend ka address hona chahiye.
+
 ## Static `out` folder (frontend alag hosting par)
 
 Agar frontend ko static hosting par upload karna hai, to `out` folder banayein. API (backend) phir bhi ek Node.js server par chalegi, kyunki login, data, reminders aur push wahi sambhalti hai.
